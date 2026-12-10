@@ -246,10 +246,10 @@ class SemanticVersion:
         return f"{self.major}.{self.minor}.{self.patch}{beta}"
 
     def __str__(self) -> str:
-        """The version of the package, which leaves out the release candidate"""
+        """The version of the package, which leaves out the release candidate and the build"""
         if self.release_candidate is not None:
             return self._release_str()
-        return self.download_folder_name
+        return replace(self, build=None).download_folder_name
 
     def iso_format(self) -> str:
         return self.download_folder_name
